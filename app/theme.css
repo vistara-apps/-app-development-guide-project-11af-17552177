@@ -1,0 +1,53 @@
+:root {
+  /* Core colors matching design system */
+  --app-primary: hsl(240 80% 60%);
+  --app-accent: hsl(170 60% 55%);
+  --app-background: hsl(220 15% 10%);
+  --app-surface: hsl(220 15% 15%);
+  --app-text-primary: hsl(0 0% 95%);
+  --app-text-secondary: hsl(0 0% 70%);
+  --app-border: hsl(220 15% 25%);
+  
+  /* OnchainKit variables */
+  --ock-bg-default: var(--app-background);
+  --ock-bg-alternate: var(--app-surface);
+  --ock-text-foreground: var(--app-text-primary);
+  --ock-text-foreground-muted: var(--app-text-secondary);
+  --ock-color-primary: var(--app-primary);
+  --ock-color-accent: var(--app-accent);
+}
+
+.mini-app-theme {
+  background: linear-gradient(135deg, var(--app-background) 0%, hsl(220 15% 8%) 100%);
+  min-height: 100vh;
+}
+
+/* Custom OnchainKit component styling */
+.ock-wallet-button {
+  background: var(--app-primary) !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.ock-wallet-button:hover {
+  background: hsl(240 80% 55%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px hsla(240, 80%, 60%, 0.3) !important;
+}
+
+.ock-wallet-dropdown {
+  background: var(--app-surface) !important;
+  border: 1px solid var(--app-border) !important;
+  border-radius: 12px !important;
+}
+
+.ock-identity {
+  color: var(--app-text-primary) !important;
+}
+
+.ock-avatar {
+  border: 2px solid var(--app-accent) !important;
+}

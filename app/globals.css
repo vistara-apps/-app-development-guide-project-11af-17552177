@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: 240 80% 60%;
+  --accent: 170 60% 55%;
+  --bg: 220 15% 10%;
+  --surface: 220 15% 15%;
+  --text-primary: 0 0% 95%;
+  --text-secondary: 0 0% 70%;
+  --border: 220 15% 25%;
+  --font-inter: 'Inter', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-bg text-textPrimary font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-textPrimary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white px-lg py-md rounded-md transition-all duration-200 font-medium;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface hover:bg-surface/80 border border-border text-textPrimary px-lg py-md rounded-md transition-all duration-200 font-medium;
+  }
+  
+  .btn-accent {
+    @apply bg-accent hover:bg-accent/90 text-bg px-lg py-md rounded-md transition-all duration-200 font-medium;
+  }
+  
+  .aave-card {
+    @apply bg-surface border border-border rounded-lg p-xl shadow-card;
+  }
+  
+  .portfolio-tab {
+    @apply px-lg py-md rounded-md text-textSecondary hover:text-textPrimary hover:bg-surface/50 transition-all duration-200;
+  }
+  
+  .portfolio-tab.active {
+    @apply bg-primary text-white;
+  }
+  
+  .input-field {
+    @apply bg-surface border border-border rounded-md px-lg py-md text-textPrimary placeholder:text-textSecondary focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all duration-200;
+  }
+  
+  .metric-card {
+    @apply bg-surface/50 border border-border rounded-md p-lg;
+  }
+  
+  .leaderboard-row {
+    @apply border-b border-border last:border-b-0 py-md hover:bg-surface/30 transition-all duration-200;
+  }
+  
+  .container-fluid {
+    @apply max-w-4xl mx-auto px-lg;
+  }
+  
+  .grid-12 {
+    @apply grid grid-cols-12 gap-lg;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--surface));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--text-secondary));
+}
